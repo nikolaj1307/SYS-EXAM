@@ -25,6 +25,8 @@
     build:
       context: .
       dockerfile: AttendanceVenueService/Dockerfile
+    ports:
+      - "5001:8080"
     depends_on:
       - attendancevenue-db
 
@@ -32,9 +34,21 @@
     build:
       context: .
       dockerfile: EventService/Dockerfile
+    ports:
+      - "5002:8080"
     depends_on:
       - event-db
-
+    
+  backendforfrontend:
+    build:
+      context: .
+      dockerfile: BackendForFrontend/Dockerfile
+    ports:
+      - "5003:8080"
+    depends_on:
+      - attendancevenueservice
+      - eventservice
+    
 volumes:
   attendancevenue-db-data:
   event-db-data:

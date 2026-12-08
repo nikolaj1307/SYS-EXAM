@@ -3,5 +3,6 @@
     <File Path="compose.yaml" />
   </Folder>
   <Project Path="AttendanceVenueService/AttendanceVenueService.csproj" />
+  <Project Path="BackendForFrontend/BackendForFrontend.csproj" />
   <Project Path="EventService/EventService.csproj" />
 </Solution>
