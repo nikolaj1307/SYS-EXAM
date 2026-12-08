@@ -1,0 +1,40 @@
+﻿services:
+  attendancevenue-db:
+    image: postgres:19-alpine
+    environment:
+      POSTGRES_USER: ${ATTENDANCE_USER}
+      POSTGRES_PASSWORD: ${ATTENDANCE_PASSWORD}
+      POSTGRES_DB: ${ATTENDANCE_DB}
+    ports:
+      - "5432:5432"
+    volumes:
+      - attendancevenue-db-data:/var/lib/postgresql
+  
+  event-db:
+    image: postgres:19-alpine
+    environment:
+      POSTGRES_USER: ${EVENT_USER}
+      POSTGRES_PASSWORD: ${EVENT_PASSWORD}
+      POSTGRES_DB: ${EVENT_DB}
+    ports:
+      - "5433:5432"
+    volumes:
+      - event-db-data:/var/lib/postgresql
+  
+  attendancevenueservice:
+    build:
+      context: .
+      dockerfile: AttendanceVenueService/Dockerfile
+    depends_on:
+      - attendancevenue-db
+
+  eventservice:
+    build:
+      context: .
+      dockerfile: EventService/Dockerfile
+    depends_on:
+      - event-db
+
+volumes:
+  attendancevenue-db-data:
+  event-db-data:
