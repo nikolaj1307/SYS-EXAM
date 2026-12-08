@@ -1,5 +1,4 @@
 <Solution>
-  <Project Path="ApiGateway/ApiGateway.csproj" />
   <Project Path="AttendanceVenueService/AttendanceVenueService.csproj" />
   <Project Path="EventService/EventService.csproj" />
 </Solution>
