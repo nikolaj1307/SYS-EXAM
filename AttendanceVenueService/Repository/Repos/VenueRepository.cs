@@ -1,32 +1,57 @@
 using AttendanceVenueService.Repository.Interfaces;
+using Microsoft.EntityFrameworkCore;
 using Models;
+using Repository;
 
 namespace AttendanceVenueService.Repository.Repos;
 
-public class VenueRepository : IVenueRepository
+public class VenueRepository(AttendanceVenueContext context) : IVenueRepository
 {
-    public Task<Venue> CreateVenue(Venue venue)
+    public async Task<Venue> CreateVenue(Venue venue)
     {
-        throw new NotImplementedException();
+        context.Venues.Add(venue);
+        await context.SaveChangesAsync();
+        return venue;
     }
 
-    public Task<Venue> GetVenue(string id)
+    public async Task<Venue?> GetVenue(string id)
     {
-        throw new NotImplementedException();
+        var fetchedVenue = await context.Venues.FindAsync(id);
+        return fetchedVenue;
     }
 
-    public Task<List<Venue>> GetVenues()
+    public async Task<List<Venue>> GetVenues()
     {
-        throw new NotImplementedException();
+        var venues = await context.Venues.ToListAsync();
+        return venues;
     }
 
-    public Task<Venue> UpdateVenue(Venue venue)
+    public async Task<Venue?> UpdateVenue(Venue venue)
     {
-        throw new NotImplementedException();
+        var existingVenue = await context.Venues.FindAsync(venue.Id);
+
+        if (existingVenue == null)
+        {
+            return null;
+        }
+        
+        existingVenue.Name = venue.Name;
+        existingVenue.Capacity = venue.Capacity;
+        existingVenue.Location = venue.Location;
+        existingVenue.UpdatedAt = DateTime.UtcNow;
+        
+        await context.SaveChangesAsync();
+        
+        return existingVenue;
     }
 
-    public Task DeleteVenue(string id)
+    public async Task DeleteVenue(string id)
     {
-        throw new NotImplementedException();
+        var existingVenue = await context.Venues.FindAsync(id);
+        if (existingVenue != null)
+        {
+            context.Venues.Remove(existingVenue);
+            await context.SaveChangesAsync();
+        }
     }
 }

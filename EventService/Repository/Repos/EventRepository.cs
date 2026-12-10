@@ -1,32 +1,58 @@
 using EventService.Repository.Interfaces;
+using Microsoft.EntityFrameworkCore;
 using Models;
+using Repository;
 
 namespace EventService.Repository.Repos;
 
-public class EventRepository : IEventRepository
+public class EventRepository(EventContext context) : IEventRepository
 {
-    public Task<Event> CreateEvent(Event newEvent)
+    public async Task<Event> CreateEvent(Event newEvent)
     {
-        throw new NotImplementedException();
+        context.Events.Add(newEvent);
+        await context.SaveChangesAsync();
+        return newEvent;
     }
 
-    public Task<Event> GetEventById(string eventId)
+    public async Task<Event?> GetEventById(string eventId)
     {
-        throw new NotImplementedException();
+        var fetchedEvent = await context.Events.FindAsync(eventId);
+        return fetchedEvent;
     }
 
-    public Task<List<Event>> GetAllEvents()
+    public async Task<List<Event>> GetAllEvents()
     {
-        throw new NotImplementedException();
+        var events = await context.Events.ToListAsync();
+        return events;
     }
 
-    public Task<Event> UpdateEvent(Event updateEvent)
+    public async Task<Event?> UpdateEvent(Event updateEvent)
     {
-        throw new NotImplementedException();
+        var existingEvent = await context.Events.FindAsync(updateEvent.Id);
+        
+        if (existingEvent == null)
+        {
+            return null;
+        }
+        
+        existingEvent.Title = updateEvent.Title;
+        existingEvent.Description = updateEvent.Description;
+        existingEvent.StartTime = updateEvent.StartTime;
+        existingEvent.EndTime = updateEvent.EndTime;
+        existingEvent.UpdatedAt = DateTime.UtcNow;
+        
+        await context.SaveChangesAsync();
+        
+        return existingEvent;
     }
 
-    public Task DeleteEvent(string eventId)
+    public async Task DeleteEvent(string eventId)
     {
-        throw new NotImplementedException();
+        var existingEvent = await context.Events.FindAsync(eventId);
+        if (existingEvent != null)
+        {
+            context.Events.Remove(existingEvent);
+            await context.SaveChangesAsync();
+        }
     }
 }

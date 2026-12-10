@@ -1,32 +1,38 @@
 using AttendanceVenueService.Repository.Interfaces;
+using Microsoft.EntityFrameworkCore;
 using Models;
+using Repository;
 
 namespace AttendanceVenueService.Repository.Repos;
 
-public class AttendanceRepository : IAttendanceRepository
+public class AttendanceRepository(AttendanceVenueContext context) : IAttendanceRepository
 {
-    public Task<Attendance> CreateAttendance(Attendance attendance)
+    public async Task<Attendance> CreateAttendance(Attendance attendance)
     {
-        throw new NotImplementedException();
+        context.Attendances.Add(attendance);
+        await context.SaveChangesAsync();
+        return attendance;
     }
 
-    public Task<Attendance> GetAttendance(string id)
+    public async Task<Attendance?> GetAttendance(string id)
     {
-        throw new NotImplementedException();
+        var fetchedAttendance = await context.Attendances.FindAsync(id);
+        return fetchedAttendance;
     }
 
-    public Task<List<Attendance>> GetAttendances()
+    public async Task<List<Attendance>> GetAttendances()
     {
-        throw new NotImplementedException();
+        var attendances = await context.Attendances.ToListAsync();
+        return attendances;
     }
 
-    public Task<Attendance> UpdateAttendance(Attendance attendance)
+    public async Task DeleteAttendance(string id)
     {
-        throw new NotImplementedException();
-    }
-
-    public Task DeleteAttendance(string id)
-    {
-        throw new NotImplementedException();
+        var existingAttendance = await context.Attendances.FindAsync(id);
+        if (existingAttendance != null)
+        {
+            context.Attendances.Remove(existingAttendance);
+            await context.SaveChangesAsync();
+        }
     }
 }
