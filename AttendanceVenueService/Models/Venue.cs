@@ -13,9 +13,7 @@ public partial class Venue
 
     public int Capacity { get; set; }
 
-    public DateTime? CreatedAt { get; set; }
+    public DateTime CreatedAt { get; set; }
 
-    public DateTime? UpdatedAt { get; set; }
-
-    public virtual ICollection<Attendance> Attendances { get; set; } = new List<Attendance>();
+    public DateTime UpdatedAt { get; set; }
 }

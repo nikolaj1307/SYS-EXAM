@@ -23,16 +23,13 @@ public partial class EventContext : DbContext
             entity.ToTable("events");
 
             entity.Property(e => e.Id).HasColumnName("id");
-            entity.Property(e => e.CreatedAt)
-                .HasDefaultValueSql("CURRENT_TIMESTAMP")
-                .HasColumnName("created_at");
+            entity.Property(e => e.CreatedAt).HasColumnName("created_at");
             entity.Property(e => e.Description).HasColumnName("description");
             entity.Property(e => e.EndTime).HasColumnName("end_time");
             entity.Property(e => e.StartTime).HasColumnName("start_time");
             entity.Property(e => e.Title).HasColumnName("title");
-            entity.Property(e => e.UpdatedAt)
-                .HasDefaultValueSql("CURRENT_TIMESTAMP")
-                .HasColumnName("updated_at");
+            entity.Property(e => e.UpdatedAt).HasColumnName("updated_at");
+            entity.Property(e => e.VenueId).HasColumnName("venue_id");
         });
 
         OnModelCreatingPartial(modelBuilder);

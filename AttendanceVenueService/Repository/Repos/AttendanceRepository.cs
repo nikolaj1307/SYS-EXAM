@@ -14,15 +14,15 @@ public class AttendanceRepository(AttendanceVenueContext context) : IAttendanceR
         return attendance;
     }
 
-    public async Task<Attendance?> GetAttendance(string id)
+    public async Task<Attendance?> GetAttendanceById(string id)
     {
         var fetchedAttendance = await context.Attendances.FindAsync(id);
         return fetchedAttendance;
     }
 
-    public async Task<List<Attendance>> GetAttendances()
+    public async Task<List<Attendance>> GetAllAttendancesByEventId(string eventId)
     {
-        var attendances = await context.Attendances.ToListAsync();
+        var attendances = await context.Attendances.Where(a => a.EventId == eventId).ToListAsync();
         return attendances;
     }
 

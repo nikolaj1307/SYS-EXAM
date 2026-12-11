@@ -24,18 +24,12 @@ public partial class AttendanceVenueContext : DbContext
 
             entity.ToTable("attendances");
 
-            entity.HasIndex(e => new { e.VenueId, e.AttendeeEmail }, "attendances_venue_id_attendee_email_key").IsUnique();
+            entity.HasIndex(e => new { e.EventId, e.AttendeeEmail }, "attendances_event_id_attendee_email_key").IsUnique();
 
             entity.Property(e => e.Id).HasColumnName("id");
             entity.Property(e => e.AttendeeEmail).HasColumnName("attendee_email");
-            entity.Property(e => e.CreatedAt)
-                .HasDefaultValueSql("CURRENT_TIMESTAMP")
-                .HasColumnName("created_at");
-            entity.Property(e => e.VenueId).HasColumnName("venue_id");
-
-            entity.HasOne(d => d.Venue).WithMany(p => p.Attendances)
-                .HasForeignKey(d => d.VenueId)
-                .HasConstraintName("attendances_venue_id_fkey");
+            entity.Property(e => e.CreatedAt).HasColumnName("created_at");
+            entity.Property(e => e.EventId).HasColumnName("event_id");
         });
 
         modelBuilder.Entity<Venue>(entity =>
@@ -46,14 +40,10 @@ public partial class AttendanceVenueContext : DbContext
 
             entity.Property(e => e.Id).HasColumnName("id");
             entity.Property(e => e.Capacity).HasColumnName("capacity");
-            entity.Property(e => e.CreatedAt)
-                .HasDefaultValueSql("CURRENT_TIMESTAMP")
-                .HasColumnName("created_at");
+            entity.Property(e => e.CreatedAt).HasColumnName("created_at");
             entity.Property(e => e.Location).HasColumnName("location");
             entity.Property(e => e.Name).HasColumnName("name");
-            entity.Property(e => e.UpdatedAt)
-                .HasDefaultValueSql("CURRENT_TIMESTAMP")
-                .HasColumnName("updated_at");
+            entity.Property(e => e.UpdatedAt).HasColumnName("updated_at");
         });
 
         OnModelCreatingPartial(modelBuilder);

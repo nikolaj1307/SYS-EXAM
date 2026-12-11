@@ -5,8 +5,8 @@ namespace AttendanceVenueService.Repository.Interfaces;
 public interface IVenueRepository
 {
     Task<Venue> CreateVenue(Venue venue);
-    Task<Venue?> GetVenue(string id);
-    Task<List<Venue>> GetVenues();
+    Task<Venue?> GetVenueById(string venueId);
+    Task<List<Venue>> GetAllVenues();
     Task<Venue?> UpdateVenue(Venue venue);
-    Task DeleteVenue(string id);
+    Task DeleteVenue(string venueId);
 }

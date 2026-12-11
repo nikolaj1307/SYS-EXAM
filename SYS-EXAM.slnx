@@ -5,4 +5,5 @@
   <Project Path="AttendanceVenueService/AttendanceVenueService.csproj" />
   <Project Path="BackendForFrontend/BackendForFrontend.csproj" />
   <Project Path="EventService/EventService.csproj" />
+  <Project Path="SharedModels/SharedModels.csproj" />
 </Solution>

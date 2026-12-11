@@ -14,13 +14,13 @@ public class VenueRepository(AttendanceVenueContext context) : IVenueRepository
         return venue;
     }
 
-    public async Task<Venue?> GetVenue(string id)
+    public async Task<Venue?> GetVenueById(string id)
     {
         var fetchedVenue = await context.Venues.FindAsync(id);
         return fetchedVenue;
     }
 
-    public async Task<List<Venue>> GetVenues()
+    public async Task<List<Venue>> GetAllVenues()
     {
         var venues = await context.Venues.ToListAsync();
         return venues;

@@ -37,6 +37,7 @@ public class EventRepository(EventContext context) : IEventRepository
         
         existingEvent.Title = updateEvent.Title;
         existingEvent.Description = updateEvent.Description;
+        existingEvent.VenueId = updateEvent.VenueId;
         existingEvent.StartTime = updateEvent.StartTime;
         existingEvent.EndTime = updateEvent.EndTime;
         existingEvent.UpdatedAt = DateTime.UtcNow;
