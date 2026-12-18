@@ -8,7 +8,7 @@ This repository contains the exam project for the course "System Integration" (S
 > 
 > Implement one Backend-for-Frontend endpoint that aggregates two services. 
 > 
-> Compare it with direct client calls, including latency, partial failures and authentication boundaries.
+> Compare it with direct API calls, including latency, partial failures and authentication boundaries.
 
 ## Setup guide
 1. Create a `.env` file in the root of the project.
