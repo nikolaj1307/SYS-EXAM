@@ -3,6 +3,7 @@
     <File Path="compose.yaml" />
   </Folder>
   <Project Path="AttendanceVenueService/AttendanceVenueService.csproj" />
+  <Project Path="AuthService/AuthService.csproj" />
   <Project Path="BackendForFrontend/BackendForFrontend.csproj" />
   <Project Path="EventService/EventService.csproj" />
   <Project Path="SharedModels/SharedModels.csproj" />

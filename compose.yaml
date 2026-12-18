@@ -51,11 +51,23 @@
     build:
       context: .
       dockerfile: BackendForFrontend/Dockerfile
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+    env_file:
+      - .env
     ports:
       - "5003:8080"
-    depends_on:
-      - attendancevenueservice
-      - eventservice
+  
+  authservice:
+    build:
+      context: .
+      dockerfile: AuthService/Dockerfile
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+    env_file:
+      - .env
+    ports:
+      - "5004:8080"
     
 volumes:
   attendancevenue-db-data:
